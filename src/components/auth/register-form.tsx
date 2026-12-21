@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AlertCircle, Check, Loader2, UserPlus, X } from "lucide-react";
@@ -55,12 +55,12 @@ export function RegisterForm() {
   const redirectTo = redirect && redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : "/dashboard/customer";
   const [formError, setFormError] = useState<string | null>(null);
 
-  const { register, handleSubmit, formState, control, watch } = useForm<Values>({
+  const { register, handleSubmit, formState, control } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", phone: "", image: "", password: "", confirmPassword: "", terms: false },
     mode: "onTouched",
   });
-  const password = watch("password");
+  const password = useWatch({ control, name: "password" });
   const errors = formState.errors;
 
   const onSubmit = handleSubmit(async (values) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Loader2, Mail, Save, ShieldCheck } from "lucide-react";
@@ -47,13 +47,13 @@ export function ProfileForm({ title = "Personal profile" }: { title?: string }) 
 
 function ProfileFormInner({ me, title }: { me: Me; title: string }) {
   const queryClient = useQueryClient();
-  const { register, handleSubmit, control, formState, watch } = useForm<Values>({
+  const { register, handleSubmit, control, formState } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { name: me.name, image: me.image ?? "", phone: me.phone ?? "", address: me.address ?? "" },
   });
   const errors = formState.errors;
-  const image = watch("image");
-  const name = watch("name");
+  const image = useWatch({ control, name: "image" });
+  const name = useWatch({ control, name: "name" });
 
   const onSubmit = handleSubmit(async (values) => {
     try {

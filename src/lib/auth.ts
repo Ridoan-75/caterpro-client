@@ -7,7 +7,6 @@ import { nextCookies } from "better-auth/next-js";
 import { MongoClient, ObjectId } from "mongodb";
 
 declare global {
-  // eslint-disable-next-line no-var
   var __caterproAuthMongo: MongoClient | undefined;
 }
 

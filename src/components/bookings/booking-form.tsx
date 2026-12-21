@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format, addDays, addYears } from "date-fns";
@@ -83,7 +83,7 @@ function BookingFormInner({ pkg, backHref, defaultPhone }: { pkg: PackageDetails
   const router = useRouter();
   const queryClient = useQueryClient();
   const schema = buildSchema(pkg.minGuests, pkg.maxGuests);
-  const { register, handleSubmit, control, watch, formState, setError } = useForm<Values>({
+  const { register, handleSubmit, control, formState, setError } = useForm<Values>({
     resolver: zodResolver(schema),
     mode: "onTouched",
     defaultValues: {
@@ -98,7 +98,7 @@ function BookingFormInner({ pkg, backHref, defaultPhone }: { pkg: PackageDetails
     },
   });
   const errors = formState.errors;
-  const guests = watch("guestCount");
+  const guests = useWatch({ control, name: "guestCount" });
   const validGuests = Number.isFinite(guests) && guests >= pkg.minGuests && guests <= pkg.maxGuests;
 
   const onSubmit = handleSubmit(async (values) => {

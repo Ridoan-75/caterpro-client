@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ImagePlus, Loader2, Plus, Save, Trash2, UtensilsCrossed, X } from "lucide-react";
@@ -97,7 +97,7 @@ export function PackageForm({ pkg }: { pkg?: ManagerPackage }) {
   const categories = useCategories();
   const [inclusionDraft, setInclusionDraft] = useState("");
 
-  const { register, control, handleSubmit, formState, watch, setValue, setError } = useForm<Values>({
+  const { register, control, handleSubmit, formState, setValue, setError } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: toValues(pkg),
     mode: "onTouched",
@@ -105,9 +105,9 @@ export function PackageForm({ pkg }: { pkg?: ManagerPackage }) {
   const menu = useFieldArray({ control, name: "menuItems" });
   const gallery = useFieldArray({ control, name: "gallery" });
   const errors = formState.errors;
-  const inclusions = watch("inclusions");
-  const price = watch("pricePerPerson");
-  const minGuests = watch("minGuests");
+  const inclusions = useWatch({ control, name: "inclusions" });
+  const price = useWatch({ control, name: "pricePerPerson" });
+  const minGuests = useWatch({ control, name: "minGuests" });
 
   const addInclusion = () => {
     const value = inclusionDraft.trim();
