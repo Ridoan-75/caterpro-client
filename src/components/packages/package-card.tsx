@@ -65,7 +65,7 @@ export function PackageCard({ pkg, index = 0, saved, onToggleSave, href }: Props
             {pkg.business.city ? ` · ${pkg.business.city}` : ""}
           </p>
         )}
-        <h3 className="mt-1.5 line-clamp-1 font-display text-[1.35rem] font-medium leading-snug text-ink">
+        <h3 className="mt-1.5 line-clamp-2 min-h-[3.3rem] font-display text-[1.3rem] font-medium leading-[1.27] text-ink">
           <Link href={link} className="after:absolute after:inset-0 after:content-[''] focus:outline-none">
             {pkg.name}
           </Link>
