@@ -50,7 +50,7 @@ export function UserMenu({ user }: Props) {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild className="rounded-lg">
-            <Link href={role === "admin" ? "/dashboard/admin" : `/dashboard/${role}/profile`}>
+            <Link href={`/dashboard/${role}/profile`}>
               <UserRound /> My profile
             </Link>
           </DropdownMenuItem>
